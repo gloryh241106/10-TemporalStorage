@@ -23,7 +23,7 @@ Script chạy lần lượt:
 | Kiểm chứng T1–T5, T6–T7 | [`T1_T5_verify_dml_events.sql`](sql/04_testing/T1_T5_verify_dml_events.sql), [`T6_T7_time_travel_queries.sql`](sql/04_testing/T6_T7_time_travel_queries.sql) |
 | AS OF cho dòng đã DELETE và trước khi bật versioning | [`as_of_edge_cases.sql`](sql/04_testing/as_of_edge_cases.sql) |
 
-Script T1–T5 riêng của từng nhánh nằm ở [`sql/01_trigger`](sql/01_trigger) (`test_manual_t*.sql`) và [`sql/02_native_temporal`](sql/02_native_temporal) (`test_native_t*.sql`). Hai bộ dùng cùng câu lệnh nghiệp vụ: T5 là một câu UPDATE cho 102 và 103, và không đổi PriceNote.
+Script T1–T5 riêng của từng nhánh nằm ở [`sql/01_trigger`](sql/01_trigger) (`test_manual_t*.sql`) và [`sql/02_native_temporal`](sql/02_native_temporal) (`test_native_t*.sql`). Hai bộ dùng cùng câu lệnh nghiệp vụ: T5 là một câu UPDATE cho 102 và 103, và T2, T3, T5 không đổi PriceNote. Các file này ghi cứng `USE [TemporalSeminarDB]`, nên khi chạy trên database khác phải đổi tên trong file. Thứ tự chạy: `00_create_and_seed`, `01_verify_setup`, ba script cài Manual, `enable_system_versioning`, `test_manual_t1`…`t5`, `test_native_t1`…`t5`, rồi `T1_T5_verify_dml_events.sql`.
 
 ## Phân công
 

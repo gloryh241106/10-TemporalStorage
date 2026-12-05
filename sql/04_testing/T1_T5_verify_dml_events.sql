@@ -1,7 +1,7 @@
 /*
 ================================================================================
 CSC12003 | Nhom 10 | Chu de 8 | Kiet (TV4)
-Script  : T1_T5_verify_dml_events.sql (v1.1, dong bo hop dong V4 va Test Plan 1.1)
+Script  : T1_T5_verify_dml_events.sql (v1.2, dong bo hop dong V4 va Test Plan 1.1; v1.1 co 37 muc, v1.2 them 2 muc so CurrencyCode/PriceNote = 39 muc)
 Giai doan: G2/G3 - CHI DOC, khong INSERT/UPDATE/DELETE bang nghiep vu.
 Muc dich: Kiem chung trang thai Current + History cua tung nhanh sau cac su kien
           T1-T5 do Thuy (Manual) va Trung (Native) chay. In bang

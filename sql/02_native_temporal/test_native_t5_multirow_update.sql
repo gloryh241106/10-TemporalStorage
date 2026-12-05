@@ -1,6 +1,7 @@
 /*
 CSC12003 - Group 10 - Topic 8: Temporal Database
 TV3: Trung
+Sua 05/12/2026 (Hoang): gop hai cau UPDATE thanh mot, bo PriceNote.
 G2: Implement System-Versioning
 Run after test_native_t4_delete.sql
 T5: one UPDATE statement changes 102 (25000 -> 27000) and 103 (28000 -> 30000),
