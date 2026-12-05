@@ -49,14 +49,16 @@ CREATE TABLE #Result (
     TestCase NVARCHAR(20),
     Branch   NVARCHAR(10),
     CheckName NVARCHAR(80),
-    Expected NVARCHAR(200),
-    Actual   NVARCHAR(400),
+    Expected NVARCHAR(1000),
+    Actual   NVARCHAR(1000),
     Status   NVARCHAR(10)
 );
 CREATE TABLE #Cur  (Branch NVARCHAR(10), ProductID INT, UnitPrice DECIMAL(12,2),
-                    ValidFrom DATETIME2(7) NULL, ValidTo DATETIME2(7) NULL);
+                    ValidFrom DATETIME2(7) NULL, ValidTo DATETIME2(7) NULL,
+                    CurrencyCode CHAR(3) NULL, PriceNote NVARCHAR(120) NULL);
 CREATE TABLE #Hist (Branch NVARCHAR(10), ProductID INT, UnitPrice DECIMAL(12,2),
-                    ValidFrom DATETIME2(7) NULL, ValidTo DATETIME2(7) NULL);
+                    ValidFrom DATETIME2(7) NULL, ValidTo DATETIME2(7) NULL,
+                    CurrencyCode CHAR(3) NULL, PriceNote NVARCHAR(120) NULL);
 
 /* ---------------------------------------------------------------------------
    1. Ket qua ky vong theo @AfterStep (Test Plan 1.1, muc 4)
@@ -114,17 +116,21 @@ IF @NativeHist IS NULL
 --------------------------------------------------------------------------- */
 IF @ManualReady = 1
 BEGIN
-    INSERT INTO #Cur EXEC (N'SELECT N''Manual'', ProductID, UnitPrice, ValidFrom, ValidTo
+    INSERT INTO #Cur EXEC (N'SELECT N''Manual'', ProductID, UnitPrice, ValidFrom, ValidTo,
+                                    CurrencyCode, PriceNote
                              FROM demo.ProductPrice_Manual;');
-    INSERT INTO #Hist EXEC (N'SELECT N''Manual'', ProductID, UnitPrice, ValidFrom, ValidTo
+    INSERT INTO #Hist EXEC (N'SELECT N''Manual'', ProductID, UnitPrice, ValidFrom, ValidTo,
+                                     CurrencyCode, PriceNote
                               FROM demo.ProductPrice_ManualHistory;');
 END;
 
 IF @NativeHist IS NOT NULL
 BEGIN
-    INSERT INTO #Cur EXEC (N'SELECT N''Native'', ProductID, UnitPrice, ValidFrom, ValidTo
+    INSERT INTO #Cur EXEC (N'SELECT N''Native'', ProductID, UnitPrice, ValidFrom, ValidTo,
+                                    CurrencyCode, PriceNote
                              FROM demo.ProductPrice_Native;');
-    INSERT INTO #Hist EXEC (N'SELECT N''Native'', ProductID, UnitPrice, ValidFrom, ValidTo
+    INSERT INTO #Hist EXEC (N'SELECT N''Native'', ProductID, UnitPrice, ValidFrom, ValidTo,
+                                     CurrencyCode, PriceNote
                               FROM ' + @NativeHist + N';');
 END;
 
@@ -328,6 +334,26 @@ BEGIN
         (N'DOI CHUNG', N'Ca hai', N'History Manual = History Native (gia, thu tu)',
          ISNULL(@nHist, N'(rong)'), ISNULL(@mHist, N'(rong)'),
          CASE WHEN ISNULL(@mHist, N'') = ISNULL(@nHist, N'') THEN N'PASS' ELSE N'FAIL' END);
+
+    -- So them CurrencyCode va PriceNote: hai nhanh phai giong nhau ca thuoc tinh,
+    -- khong chi gia. Timestamp van khong so.
+    DECLARE @mCurA NVARCHAR(1000), @nCurA NVARCHAR(1000), @mHistA NVARCHAR(1000), @nHistA NVARCHAR(1000);
+    SELECT @mCurA = STRING_AGG(CONCAT(ProductID, N'=', UnitPrice, N' ', CurrencyCode, N' ', PriceNote), N'; ')
+                    WITHIN GROUP (ORDER BY ProductID) FROM #Cur WHERE Branch = N'Manual';
+    SELECT @nCurA = STRING_AGG(CONCAT(ProductID, N'=', UnitPrice, N' ', CurrencyCode, N' ', PriceNote), N'; ')
+                    WITHIN GROUP (ORDER BY ProductID) FROM #Cur WHERE Branch = N'Native';
+    SELECT @mHistA = STRING_AGG(CONCAT(ProductID, N'=', UnitPrice, N' ', CurrencyCode, N' ', PriceNote), N'; ')
+                    WITHIN GROUP (ORDER BY ProductID, ValidFrom) FROM #Hist WHERE Branch = N'Manual';
+    SELECT @nHistA = STRING_AGG(CONCAT(ProductID, N'=', UnitPrice, N' ', CurrencyCode, N' ', PriceNote), N'; ')
+                    WITHIN GROUP (ORDER BY ProductID, ValidFrom) FROM #Hist WHERE Branch = N'Native';
+
+    INSERT INTO #Result (TestCase, Branch, CheckName, Expected, Actual, Status) VALUES
+        (N'DOI CHUNG', N'Ca hai', N'Current: CurrencyCode, PriceNote giong nhau',
+         ISNULL(@nCurA, N'(rong)'), ISNULL(@mCurA, N'(rong)'),
+         CASE WHEN ISNULL(@mCurA, N'') = ISNULL(@nCurA, N'') THEN N'PASS' ELSE N'FAIL' END),
+        (N'DOI CHUNG', N'Ca hai', N'History: CurrencyCode, PriceNote giong nhau',
+         ISNULL(@nHistA, N'(rong)'), ISNULL(@mHistA, N'(rong)'),
+         CASE WHEN ISNULL(@mHistA, N'') = ISNULL(@nHistA, N'') THEN N'PASS' ELSE N'FAIL' END);
 END;
 
 /* ---------------------------------------------------------------------------

@@ -1,0 +1,11 @@
+﻿Changed database context to 'TemporalSeminarDB_G4M_20261205160441'.
+TriggerName|IsDisabled
+-----------|----------
+trg_ProductPrice_Manual_History|0
+
+(1 rows affected)
+CurrentRows|HistoryRows
+-----------|-----------
+4|0
+
+(1 rows affected)

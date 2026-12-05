@@ -1,0 +1,15 @@
+﻿Changed database context to 'TemporalSeminarDB_G4M_20261205160441'.
+VerificationResult|ProductVersion|Edition|BeforeUpdateUtc|AfterUpdateUtc|VerifiedAtUtc
+------------------|--------------|-------|---------------|--------------|-------------
+PASS T5 - Manual multirow UPDATE|17.0.1155.3|Standard Developer Edition (64-bit)|2026-12-05 09:04:43.8431511|2026-12-05 09:04:43.8561961|2026-12-05 09:04:43.8573051
+ProductID|UnitPrice|CurrencyCode|PriceNote|ValidFrom|ValidTo
+---------|---------|------------|---------|---------|-------
+102|27000.00|VND|Giá khởi tạo|2026-12-05 09:04:43.8556869|9999-12-31 23:59:59.9999999
+103|30000.00|VND|Giá khởi tạo|2026-12-05 09:04:43.8556869|9999-12-31 23:59:59.9999999
+HistoryID|ProductID|UnitPrice|CurrencyCode|PriceNote|ValidFrom|ValidTo
+---------|---------|---------|------------|---------|---------|-------
+5|102|25000.00|VND|Giá khởi tạo|2026-12-05 09:04:42.4715787|2026-12-05 09:04:43.8556869
+4|103|28000.00|VND|Giá khởi tạo|2026-12-05 09:04:42.4715787|2026-12-05 09:04:43.8556869
+CurrentRows|HistoryRows
+-----------|-----------
+4|5

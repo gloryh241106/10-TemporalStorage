@@ -66,9 +66,12 @@ $t67 = (Read-Sql "$repo\sql\04_testing\T6_T7_time_travel_queries.sql").
     Replace("DECLARE @t_between  DATETIME2(7) = NULL;", "DECLARE @t_between  DATETIME2(7) = '$($marks[2])';").
     Replace("DECLARE @t_after_T3 DATETIME2(7) = NULL;", "DECLARE @t_after_T3 DATETIME2(7) = '$($marks[3])';")
 $tt = Invoke-Step '08_T6_T7' $t67
+$edge = (Read-Sql "$repo\sql\04_testing\as_of_edge_cases.sql").
+    Replace("DECLARE @t_after_T3 DATETIME2(7) = NULL;", "DECLARE @t_after_T3 DATETIME2(7) = '$($marks[3])';")
+$ee = Invoke-Step '09_as_of_edge_cases' $edge
 
-$fail = @($verify + $tt | Where-Object { $_ -match '\|(FAIL|BLOCKED)\|' }).Count
-$pass = @($verify + $tt | Where-Object { $_ -match '\|PASS\|' }).Count
+$fail = @($verify + $tt + $ee | Where-Object { $_ -match '\|(FAIL|BLOCKED)\|' }).Count
+$pass = @($verify + $tt + $ee | Where-Object { $_ -match '\|PASS\|' }).Count
 @"
 G3 run info
 RunBy          : $RunBy
@@ -79,7 +82,7 @@ Git HEAD       : $sha $(if ($dirty) { '(working tree co thay doi chua commit)' }
 Native script  : $NativeEnableScript (commit gan nhat: $nativeSha)
 Marks (UTC)    : t_ready=$($marks[1]) | t_between=$($marks[2]) | t_after_T3=$($marks[3])
 Result rows    : PASS=$pass, FAIL/BLOCKED=$fail
-Files          : 00_setup, 01_T0, 02-05 cai dat, 06_dml_flow_T1_T5, 07_verify_T1_T5, 08_T6_T7
+Files          : 00_setup, 01_T0, 02-05 cai dat, 06_dml_flow_T1_T5, 07_verify_T1_T5, 08_T6_T7, 09_as_of_edge_cases
 "@ | Set-Content (Join-Path $OutDir 'run_info.txt') -Encoding UTF8
 Remove-Item $tmp -Recurse -Force
 Write-Host "Xong. PASS=$pass FAIL/BLOCKED=$fail. Evidence: $OutDir"

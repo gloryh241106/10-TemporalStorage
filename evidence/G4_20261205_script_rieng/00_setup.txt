@@ -1,0 +1,14 @@
+﻿Changed database context to 'master'.
+Changed database context to 'TemporalSeminarDB_G4M_20261205160441'.
+TableName|RecordTotal
+---------|-----------
+Product|5
+Price_Manual|4
+Price_Native|4
+ProductID|ProductName|ManualPrice|NativePrice|CompareStatus
+---------|-----------|-----------|-----------|-------------
+101|Cà phê sữa đá|25000.00|25000.00|MATCH
+102|Trà đào cam sả|25000.00|25000.00|MATCH
+103|Bánh mì thịt|28000.00|28000.00|MATCH
+104|Matcha latte|45000.00|45000.00|MATCH
+105|Bánh quy bơ|NULL|NULL|BOTH_MISSING

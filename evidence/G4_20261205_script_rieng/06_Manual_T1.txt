@@ -1,0 +1,12 @@
+﻿Changed database context to 'TemporalSeminarDB_G4M_20261205160441'.
+VerificationResult|ProductVersion|Edition|BeforeInsertUtc|AfterInsertUtc|VerifiedAtUtc
+------------------|--------------|-------|---------------|--------------|-------------
+PASS T1 - Manual INSERT|17.0.1155.3|Standard Developer Edition (64-bit)|2026-12-05 09:04:42.9132686|2026-12-05 09:04:42.9277272|2026-12-05 09:04:42.9277272
+ProductID|UnitPrice|CurrencyCode|PriceNote|ValidFrom|ValidTo
+---------|---------|------------|---------|---------|-------
+105|19000.00|VND|Giá khởi tạo|2026-12-05 09:04:42.9262206|9999-12-31 23:59:59.9999999
+HistoryID|ProductID|UnitPrice|CurrencyCode|PriceNote|ValidFrom|ValidTo
+---------|---------|---------|------------|---------|---------|-------
+CurrentRows|HistoryRows
+-----------|-----------
+5|0

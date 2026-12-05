@@ -1,0 +1,75 @@
+﻿Changed database context to 'TemporalSeminarDB_G4M_20261205160441'.
+Warning: Null value is eliminated by an aggregate or other SET operation.
+Warning: Null value is eliminated by an aggregate or other SET operation.
+--- Du lieu doc duoc: Current ---
+Branch|ProductID|UnitPrice|ValidFrom|ValidTo
+------|---------|---------|---------|-------
+Manual|101|30000.00|2026-12-05 09:04:43.4078956|9999-12-31 23:59:59.9999999
+Manual|102|27000.00|2026-12-05 09:04:43.8556869|9999-12-31 23:59:59.9999999
+Manual|103|30000.00|2026-12-05 09:04:43.8556869|9999-12-31 23:59:59.9999999
+Manual|105|19000.00|2026-12-05 09:04:42.9262206|9999-12-31 23:59:59.9999999
+Native|101|30000.00|2026-12-05 09:04:44.1717138|9999-12-31 23:59:59.9999999
+Native|102|27000.00|2026-12-05 09:04:44.3856421|9999-12-31 23:59:59.9999999
+Native|103|30000.00|2026-12-05 09:04:44.3856421|9999-12-31 23:59:59.9999999
+Native|105|19000.00|2026-12-05 09:04:43.9722053|9999-12-31 23:59:59.9999999
+--- Du lieu doc duoc: History ---
+Branch|ProductID|UnitPrice|ValidFrom|ValidTo
+------|---------|---------|---------|-------
+Manual|101|25000.00|2026-12-05 09:04:42.4715787|2026-12-05 09:04:43.1370410
+Manual|101|27000.00|2026-12-05 09:04:43.1370410|2026-12-05 09:04:43.4078956
+Manual|102|25000.00|2026-12-05 09:04:42.4715787|2026-12-05 09:04:43.8556869
+Manual|103|28000.00|2026-12-05 09:04:42.4715787|2026-12-05 09:04:43.8556869
+Manual|104|45000.00|2026-12-05 09:04:42.4715787|2026-12-05 09:04:43.6118954
+Native|101|25000.00|2026-12-05 09:04:42.7517876|2026-12-05 09:04:44.0700563
+Native|101|27000.00|2026-12-05 09:04:44.0700563|2026-12-05 09:04:44.1717138
+Native|102|25000.00|2026-12-05 09:04:42.7517876|2026-12-05 09:04:44.3856421
+Native|103|28000.00|2026-12-05 09:04:42.7517876|2026-12-05 09:04:44.3856421
+Native|104|45000.00|2026-12-05 09:04:42.7517876|2026-12-05 09:04:44.2787583
+TestCase|Branch|CheckName|Expected|Actual|Status|AfterStep|ProductVersion|CheckedAtUtc
+--------|------|---------|--------|------|------|---------|--------------|------------
+META|Manual|ValidFrom/ValidTo la DATETIME2(7) (Current + History)|4 cot|4 cot|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Native|ValidFrom/ValidTo la DATETIME2(7) (Current + History)|4 cot|4 cot|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Manual|Trigger tren demo.ProductPrice_Manual|>= 1 trigger dang bat|trg_ProductPrice_Manual_History|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Manual|PK ManualHistory|HistoryID BIGINT IDENTITY|HistoryID bigint IDENTITY|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Native|History table va retention|demo.ProductPrice_NativeHistory, INFINITE|[demo].[ProductPrice_NativeHistory], INFINITE|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T4|Chung|dbo.Product khong doi (5 dong, co 104)|5 dong, 104 ton tai|5 dong, 104 ton tai|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T2/T3|Manual|Current 101|30000.00|30000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Manual|Current 102|27000.00|27000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Manual|Current 103|30000.00|30000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T4|Manual|Current 104|(khong co dong)|(khong co dong)|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T1|Manual|Current 105|19000.00|19000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T2/T3|Native|Current 101|30000.00|30000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Native|Current 102|27000.00|27000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Native|Current 103|30000.00|30000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T4|Native|Current 104|(khong co dong)|(khong co dong)|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T1|Native|Current 105|19000.00|19000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Manual|Current: ValidTo = 9999-12-31 23:59:59.9999999, khong NULL|0 dong sai|0 dong sai|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Native|Current: ValidTo = 9999-12-31 23:59:59.9999999, khong NULL|0 dong sai|0 dong sai|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T3|Manual|History 101|25000.00, 27000.00|25000.00, 27000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Manual|History 102|25000.00|25000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Manual|History 103|28000.00|28000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T4|Manual|History 104|45000.00|45000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T1|Manual|History 105|(0 dong)|(0 dong)|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T3|Native|History 101|25000.00, 27000.00|25000.00, 27000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Native|History 102|25000.00|25000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Native|History 103|28000.00|28000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T4|Native|History 104|45000.00|45000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T1|Native|History 105|(0 dong)|(0 dong)|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Manual|History: ValidFrom < ValidTo < cuc dai, khong NULL|0 dong sai|0 dong sai|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Native|History: ValidFrom < ValidTo < cuc dai, khong NULL|0 dong sai|0 dong sai|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T2/T3|Manual|101: ValidTo ban cu = ValidFrom ban ke tiep|2 moc noi khop|2 khop / 2 moc|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T2/T3|Native|101: ValidTo ban cu = ValidFrom ban ke tiep|2 moc noi khop|2 khop / 2 moc|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Manual|102 va 103 dong/mo cung mot moc|1 moc ValidTo (History) = 1 moc ValidFrom (Current)|1 moc dong / 1 moc mo|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+T5|Native|102 va 103 dong/mo cung mot moc|1 moc ValidTo (History) = 1 moc ValidFrom (Current)|1 moc dong / 1 moc mo|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Manual|R0 (101-104) co chung mot ValidFrom luc bat nhanh|1 moc|1 moc: 2026-12-05 09:04:42.4715787|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+META|Native|R0 (101-104) co chung mot ValidFrom luc bat nhanh|1 moc|1 moc: 2026-12-05 09:04:42.7517876|INFO|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+DOI CHUNG|Ca hai|Current Manual = Current Native|101=30000.00; 102=27000.00; 103=30000.00; 105=19000.00|101=30000.00; 102=27000.00; 103=30000.00; 105=19000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+DOI CHUNG|Ca hai|History Manual = History Native (gia, thu tu)|101=25000.00; 101=27000.00; 102=25000.00; 103=28000.00; 104=45000.00|101=25000.00; 101=27000.00; 102=25000.00; 103=28000.00; 104=45000.00|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+DOI CHUNG|Ca hai|Current: CurrencyCode, PriceNote giong nhau|101=30000.00 VND Giá khởi tạo; 102=27000.00 VND Giá khởi tạo; 103=30000.00 VND Giá khởi tạo; 105=19000.00 VND Giá khởi tạo|101=30000.00 VND Giá khởi tạo; 102=27000.00 VND Giá khởi tạo; 103=30000.00 VND Giá khởi tạo; 105=19000.00 VND Giá khởi tạo|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+DOI CHUNG|Ca hai|History: CurrencyCode, PriceNote giong nhau|101=25000.00 VND Giá khởi tạo; 101=27000.00 VND Giá khởi tạo; 102=25000.00 VND Giá khởi tạo; 103=28000.00 VND Giá khởi tạo; 104=45000.00 VND Giá khởi tạo|101=25000.00 VND Giá khởi tạo; 101=27000.00 VND Giá khởi tạo; 102=25000.00 VND Giá khởi tạo; 103=28000.00 VND Giá khởi tạo; 104=45000.00 VND Giá khởi tạo|PASS|5|17.0.1155.3|2026-12-05 09:04:44.9461743
+Branch|PassCount|FailCount|BlockedCount|Verdict
+------|---------|---------|------------|-------
+Ca hai|4|0|0|PASS
+Chung|1|0|0|PASS
+Manual|18|0|0|PASS
+Native|16|0|0|PASS

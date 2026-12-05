@@ -1,0 +1,5 @@
+﻿Changed database context to 'TemporalSeminarDB_G4M_20261205160441'.
+HistoryID|ProductID|UnitPrice|CurrencyCode|PriceNote|ValidFrom|ValidTo
+---------|---------|---------|------------|---------|---------|-------
+
+(0 rows affected)
