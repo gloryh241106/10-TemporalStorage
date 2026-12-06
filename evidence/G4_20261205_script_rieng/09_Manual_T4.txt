@@ -1,12 +1,12 @@
-﻿Changed database context to 'TemporalSeminarDB_G4M_20261205160441'.
+﻿Changed database context to 'TemporalSeminarDB_G4M_20261205170123'.
 VerificationResult|ProductVersion|Edition|BeforeDeleteUtc|AfterDeleteUtc|VerifiedAtUtc
 ------------------|--------------|-------|---------------|--------------|-------------
-PASS T4 - Manual DELETE|17.0.1155.3|Standard Developer Edition (64-bit)|2026-12-05 09:04:43.5986919|2026-12-05 09:04:43.6134034|2026-12-05 09:04:43.6134034
+PASS T4 - Manual DELETE|17.0.1155.3|Standard Developer Edition (64-bit)|2026-12-05 10:01:25.7139182|2026-12-05 10:01:25.7139182|2026-12-05 10:01:25.7139182
 ProductID|UnitPrice|CurrencyCode|PriceNote|ValidFrom|ValidTo
 ---------|---------|------------|---------|---------|-------
 HistoryID|ProductID|UnitPrice|CurrencyCode|PriceNote|ValidFrom|ValidTo
 ---------|---------|---------|------------|---------|---------|-------
-3|104|45000.00|VND|Giá khởi tạo|2026-12-05 09:04:42.4715787|2026-12-05 09:04:43.6118954
+3|104|45000.00|VND|Giá khởi tạo|2026-12-05 10:01:24.8516294|2026-12-05 10:01:25.7139182
 ProductID|ProductName|Category
 ---------|-----------|--------
 104|Matcha latte|Đồ uống

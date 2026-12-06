@@ -1,7 +1,7 @@
-﻿Changed database context to 'TemporalSeminarDB_G4M_20261205160441'.
+﻿Changed database context to 'TemporalSeminarDB_G4M_20261205170123'.
 VerificationResult|ProductVersion|Edition|CompatibilityLevel|VerifiedAtUtc
 ------------------|--------------|-------|------------------|-------------
-PASS G1 / T0 - Baseline V4|17.0.1155.3|Standard Developer Edition (64-bit)|170|2026-12-05 09:04:42.2432071
+PASS G1 / T0 - Baseline V4|17.0.1155.3|Standard Developer Edition (64-bit)|170|2026-12-05 10:01:24.6326657
 ProductID|UnitPrice|CurrencyCode|PriceNote
 ---------|---------|------------|---------
 101|25000.00|VND|Giá khởi tạo

@@ -1,4 +1,4 @@
-﻿Changed database context to 'TemporalSeminarDB_G4M_20261205160441'.
+﻿Changed database context to 'TemporalSeminarDB_G4M_20261205170123'.
 TriggerName|IsDisabled
 -----------|----------
 trg_ProductPrice_Manual_History|0
