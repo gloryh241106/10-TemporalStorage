@@ -1,0 +1,13 @@
+﻿Changed database context to 'TemporalSeminarDB_G4M_20261205170123'.
+
+(1 rows affected)
+ProductID|UnitPrice|CurrencyCode|PriceNote|ValidFrom|ValidTo
+---------|---------|------------|---------|---------|-------
+105|19000.00|VND|Giá khởi tạo|2026-12-05 10:01:26.0034928|9999-12-31 23:59:59.9999999
+
+(1 rows affected)
+ProductID|UnitPrice|CurrencyCode|PriceNote|ValidFrom|ValidTo
+---------|---------|------------|---------|---------|-------
+105|19000.00|VND|Giá khởi tạo|2026-12-05 10:01:26.0034928|9999-12-31 23:59:59.9999999
+
+(1 rows affected)

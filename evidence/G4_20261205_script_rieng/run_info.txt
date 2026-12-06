@@ -1,0 +1,24 @@
+Database sandbox: TemporalSeminarDB_G4M_20261205170123
+Nguoi chay: Hoang (chay qua Claude Code)
+Build: 17.0.1155.3
+Git: b269b1ed395611a61f763f47b237a30afe5725e7 (thu muc sql/ sach, dung dung ban commit nay, nhanh fix/g4-review)
+Bat dau (UTC): 2026-12-05 10:01:24.0550094
+00_setup: sql/00_setup/00_create_and_seed.sql exit=0
+01_T0: sql/00_setup/01_verify_setup.sql exit=0
+02_manual_history: sql/01_trigger/create_manual_history.sql exit=0
+03_manual_period: sql/01_trigger/add_manual_period_columns.sql exit=0
+04_manual_trigger: sql/01_trigger/create_manual_trigger.sql exit=0
+05_native_enable: sql/02_native_temporal/enable_system_versioning.sql exit=0
+06_Manual_T1: sql/01_trigger/test_manual_t1_insert.sql exit=0
+07_Manual_T2: sql/01_trigger/test_manual_t2_update.sql exit=0
+08_Manual_T3: sql/01_trigger/test_manual_t3_update.sql exit=0
+09_Manual_T4: sql/01_trigger/test_manual_t4_delete.sql exit=0
+10_Manual_T5: sql/01_trigger/test_manual_t5_multirow_update.sql exit=0
+11_Native_T1: sql/02_native_temporal/test_native_t1_insert.sql exit=0
+12_Native_T2: sql/02_native_temporal/test_native_t2_update.sql exit=0
+13_Native_T3: sql/02_native_temporal/test_native_t3_update.sql exit=0
+14_Native_T4: sql/02_native_temporal/test_native_t4_delete.sql exit=0
+15_Native_T5: sql/02_native_temporal/test_native_t5_multirow_update.sql exit=0
+16_verify_T1_T5: sql/04_testing/T1_T5_verify_dml_events.sql exit=0
+Ket thuc (UTC): 2026-12-05 10:01:26.9537716
+Sandbox da xoa.
