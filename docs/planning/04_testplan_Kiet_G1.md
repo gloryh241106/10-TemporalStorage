@@ -269,7 +269,7 @@ Mỗi test case sau G2 cần lưu đầy đủ:
 | T6 | `T6_T7_time_travel_queries.sql` | [G3/08_T6_T7.txt](../../evidence/Kiet/08_T6_T7.txt) | 3 mốc UTC đã ghi (`t_ready`, `t_between`, `t_after_T3`) | AS OF trả về đúng `25000.00`, `27000.00`, `30000.00` ở cả 2 nhánh (6/6 PASS) | `08:53:43.9598271` / `08:53:46.0135258` / `08:53:48.0340757` | **PASS** | Kiệt |
 | T7 | `T6_T7_time_travel_queries.sql` | [G3/08_T6_T7.txt](../../evidence/Kiet/08_T6_T7.txt) | Khoảng `[@t_ready, ValidFrom_30000)` | `FROM..TO`: `25000, 27000`; `BETWEEN`: `25000, 27000, 30000`; `CONTAINED IN`: `27000` (6/6 PASS) | `2026-11-27 08:53:50.3131691` | **PASS** | Kiệt |
 
-> **Thông tin lần chạy G3:** SQL Server 2025 Standard Developer Edition (64-bit) build `17.0.1000.7`, compatibility level `170`, database `TemporalSeminarDB`, tổng **49/49 PASS, 0 FAIL, 0 BLOCKED**. Xem chi tiết trong [run_info.txt](../../evidence/Kiet/run_info.txt) và báo cáo đối chứng [Bao_cao_Kiet_TV4.md](../report/Bao_cao_Kiet_TV4.md).
+> **Thông tin lần chạy G3:** SQL Server 2025 Standard Developer Edition (64-bit) build `17.0.1000.7`, compatibility level `170`, database `TemporalSeminarDB`, tổng **49/49 PASS, 0 FAIL, 0 BLOCKED**. Xem chi tiết trong [run_info.txt](../../evidence/Kiet/run_info.txt) và báo cáo đối chứng [Bao_cao_Kiet_TV4.docx](../report/Bao_cao_Kiet_TV4.docx).
 
 ---
 
